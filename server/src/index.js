@@ -11,7 +11,7 @@ const server = await (async () => {
   const seeded = await seedMongo()
   initDb()
   console.log(seeded ? 'Mongo database ready (seeded)' : 'Mongo database ready')
-  return app.listen(port, () => console.log(`Server listening on port ${port}`))
+  return app.listen(port, '0.0.0.0', () => console.log(`Server listening on port ${port}`))
 })().catch(async error => {
   console.error('MongoDB connection failed:', error.message)
   await closeMongo()

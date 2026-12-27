@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'gym.token'
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '') || ''
 
 export class ApiError extends Error {
   constructor(message, status, field) {
@@ -15,7 +16,8 @@ export const clearToken = () => localStorage.removeItem(TOKEN_KEY)
 
 async function request(method, path, body) {
   const token = getToken()
-  const response = await fetch(path.startsWith('/api') ? path : `/api${path}`, {
+  const apiPath = path.startsWith('/api') ? path : `/api${path}`
+  const response = await fetch(`${API_BASE_URL}${apiPath}`, {
     method,
     headers: {
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
